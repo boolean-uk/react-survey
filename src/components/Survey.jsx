@@ -67,6 +67,8 @@ function Survey() {
     })
       .then((response) => response.json())
       .then((newAnswer) => {
+        console.log("Submitted Answers:", formState); // Log the submission to the console
+
         if (editIndex !== null) {
           const updatedAnswers = [...answers];
           updatedAnswers[editIndex] = newAnswer;
@@ -75,6 +77,8 @@ function Survey() {
         } else {
           setAnswers((prevAnswers) => [...prevAnswers, newAnswer]);
         }
+
+        // Reset the form state after submission
         setFormState({
           username: "",
           email: "",
