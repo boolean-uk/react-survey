@@ -1,15 +1,23 @@
 import AnswersItem from "./AnswersItem";
 
-export default function AnswersList(props) {
-  console.log("Inside AnswersList: ", props);
+// eslint-disable-next-line react/prop-types
+export default function AnswersList({answersList, onEdit, onDelete}) {
 
-  const { answersList } = props;
 
   return (
+    answersList && (
     <ul>
       {answersList.map((answerItem, i) => (
-        <AnswersItem answerItem={answerItem} key={i} />
-      ))}
+        <AnswersItem 
+        answerItem={answerItem} 
+        key={i}
+        index={i}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        />
+      )
+      )}
     </ul>
+    )
   );
 }
