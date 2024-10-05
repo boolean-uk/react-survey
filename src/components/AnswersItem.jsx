@@ -22,15 +22,15 @@ function ItemsList({ list }) {
 export default function AnswersItem({
   // Feel free to change this props names to what suits you best
   // Rememeber here we're destructuring answerItem, which is the prop name that we've passed
-  answerItem: { username, colour, timeSpent, review }
-}) {
+  answerItem: { username, color, 'spend-time': timeSpent, review }, editAnswer, deleteAnswer, answerId
+}) {  
   return (
     <li>
       <article className="answer">
         <h3>{username || "Anon"} said:</h3>
         <p>
-          <em>How do you rate your rubber duck colour?</em>
-          <span className="answer__line">{colour}</span>
+          <em>How do you rate your rubber duck color?</em>
+          <span className="answer__line">{color}</span>
         </p>
         <p>
           <em>How do you like to spend time with your rubber duck?</em>
@@ -40,6 +40,8 @@ export default function AnswersItem({
           <em>What else have you got to say about your rubber duck?</em>
           <span className="answer__line">{review}</span>
         </p>
+        <button onClick={() => editAnswer(answerId)}>Edit</button>
+        <button onClick={() => deleteAnswer(answerId)}>Delete</button>
       </article>
     </li>
   );
