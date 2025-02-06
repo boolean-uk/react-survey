@@ -6,7 +6,7 @@
   padding: 0;
 }
 
-li {
+li, ul {
   list-style: none;
 }
 
@@ -87,6 +87,10 @@ h2 {
   margin: 0.5rem;
 }
 
+.answer__button {
+  margin: 0.3rem;
+}
+
 .answer li {
   margin: 0.25rem 0;
 }
@@ -113,7 +117,6 @@ h2 {
   font-weight: normal;
   margin-bottom: 1rem;
 }
-
 .form li {
   display: inline;
 }
