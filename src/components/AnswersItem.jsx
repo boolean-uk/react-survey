@@ -27,7 +27,8 @@ export default function AnswersItem({
   // Feel free to change this props names to what suits you best
   // Rememeber here we're destructuring answerItem, which is the prop name that we've passed
   answerItem,
-  setEdit
+  setEdit,
+  setRemove
 }) {
 
   const{ name, colour, spend_time, bad_features, good_features, comment, consistency, logo } = answerItem
@@ -45,6 +46,7 @@ export default function AnswersItem({
     <li>
       <article className="answer">
       <button onClick={ () => setEdit({...answerItem})}> Edit </button>
+      <button onClick={ () => setRemove({...answerItem})}> Remove </button>
         <h3>{name || "Anon"} said:</h3>
         <p>
           <em>What would you say are the best features of your rubber duck?</em>

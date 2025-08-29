@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import Input from "./Input";
 import TextArea from "./TextArea";
 import AnswersList from "./AnswersList";
+import { v4 as uuidv4 } from 'uuid'
 
 function Survey() {
+  const [remove, setRemove] = useState(null)
   const [edit, setEdit] = useState(null)
   const [open, setOpen] = useState(false); //Ignore this state
   const [answersList, setAnswersList] = useState([]) 
   const [formData, setFormData] = useState({
+    id: uuidv4(),
     good_features: {
       yellow: false,
       squeaks: false,
@@ -36,6 +39,7 @@ function Survey() {
 
   function resetForm(){
     let newForm = {
+      id: uuidv4(),
       good_features: {
         yellow: false,
         squeaks: false,
@@ -90,16 +94,40 @@ function Survey() {
 
     if(edit === null){
       setAnswersList(prev => [...prev, formData])
+      fetch("http://localhost:3000/answers", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData),
+      }).then((res) => {
+        console.log("Created")
+      }).catch((err) => {
+        console.log(err)
+      })
     } else {
-      let index = answersList.findIndex((item) => item.name === edit.name)
+      let index = answersList.findIndex((item) => item.id === edit.id)
       setAnswersList(prev => {
         const updatedList = [...prev];
         updatedList[index] = formData;
+
+        fetch(`http://localhost:3000/answers/${formData.id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData),
+        }).then((res) => {
+          console.log("Edited")
+        }).catch((err) => {
+          console.log(err)
+        })
 
         return updatedList;
       });
       setEdit(null)
     }
+
 
     resetForm()
   }
@@ -110,11 +138,45 @@ function Survey() {
     }
   }, [edit])
 
+  useEffect(() => {
+    if(remove){
+      fetch(`http://localhost:3000/answers/${remove.id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json"
+        },
+      }).then((res) => {
+        console.log("Removed")
+      }).catch((err) => {
+        console.log(err)
+      })
+      console.log(remove)
+      setAnswersList(answersList.filter((item) => item.id != remove.id))
+      setRemove(null)
+    }
+  }, [remove])
+
+  useEffect(() => {
+    fetch("http://localhost:3000/answers", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json"
+      },
+    }).then((res) => {
+        return res.json()
+      }).then((data) => {
+        console.log()
+        setAnswersList(data)
+      }).catch((err) => {
+        console.log(err)
+      })
+  }, [])
+
   return (
     <main className="survey">
       <section className={`survey__list ${open ? "open" : ""}`}>
         <h2>Answers list</h2>
-        <AnswersList answersList={answersList} setEdit={ setEdit } />
+        <AnswersList answersList={answersList} setRemove={ setRemove } setEdit={ setEdit } />
         {/* answers should go here */}
       </section>
       <section className="survey__form">        
