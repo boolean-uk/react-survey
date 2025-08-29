@@ -1,0 +1,40 @@
+.rubber-duck {
+  transition: transform 0.6s ease; /* smooth animation */
+}
+
+.rubber-duck:hover {
+  transform: rotate(360deg); 
+}
+
+.yes-button {
+  font-size: 2rem;
+  padding: 15px 30px;
+  transition: transform 0.2s ease;
+}
+
+.yes-button:hover {
+  transform: scale(1.1); /* makes it pop when hovered */
+}
+
+.no-button {
+  font-size: 1rem;
+  padding: 5px 10px;
+}
+
+.no-button:hover {
+  transform: scale(0.6); /* makes it pop when hovered */
+}
+
+.rainbow-text {
+  background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbowAnimation 5s linear infinite;
+}
+
+@keyframes rainbowAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
