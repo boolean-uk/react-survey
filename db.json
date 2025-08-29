@@ -1,0 +1,31 @@
+{
+  "answers": [
+    {
+      "id": "392f382e-4844-49a5-95e9-e547c2112a1a",
+      "good_features": {
+        "yellow": true,
+        "squeaks": false,
+        "logo": false,
+        "big": false
+      },
+      "bad_features": {
+        "yellow": true,
+        "squeaks": false,
+        "logo": false,
+        "big": false
+      },
+      "consistency": "1",
+      "colour": "2",
+      "logo": "",
+      "spend_time": {
+        "swimming": false,
+        "bathing": false,
+        "chatting": true,
+        "not": false
+      },
+      "comment": "hej",
+      "email": "1@2.se",
+      "name": "Lucas"
+    }
+  ]
+}

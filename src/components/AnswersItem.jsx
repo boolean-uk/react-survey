@@ -5,7 +5,11 @@ const answersSet = {
   swimming: "Swimming",
   bathing: "Bathing",
   chatting: "Chatting",
-  noTime: "I don't like to spend time with it"
+  not: "I don't like to spend time with it",
+  yellow: "It's yellow!",
+  big: "It's big!",
+  logo: "It has a logo!",
+  squeaks: "It squeaks!"
 };
 
 function ItemsList({ list }) {
@@ -22,15 +26,47 @@ function ItemsList({ list }) {
 export default function AnswersItem({
   // Feel free to change this props names to what suits you best
   // Rememeber here we're destructuring answerItem, which is the prop name that we've passed
-  answerItem: { username, colour, timeSpent, review }
+  answerItem,
+  setEdit,
+  setRemove
 }) {
+
+  const{ name, colour, spend_time, bad_features, good_features, comment, consistency, logo } = answerItem
+
+  const timeSpent = Object.entries(spend_time).filter(([key, value]) => value)
+  .map(([key, value]) => key)
+
+  const worstBits = Object.entries(bad_features).filter(([key, value]) => value)
+  .map(([key, value]) => key)
+
+  const bestBits = Object.entries(good_features).filter(([key, value]) => value)
+  .map(([key, value]) => key)
+
   return (
     <li>
       <article className="answer">
-        <h3>{username || "Anon"} said:</h3>
+      <button onClick={ () => setEdit({...answerItem})}> Edit </button>
+      <button onClick={ () => setRemove({...answerItem})}> Remove </button>
+        <h3>{name || "Anon"} said:</h3>
+        <p>
+          <em>What would you say are the best features of your rubber duck?</em>
+          <ItemsList list={bestBits} />
+        </p>
+        <p>
+          <em>What would you say are the worst bits of your rubber duck?</em>
+          <ItemsList list={worstBits} />
+        </p>
+        <p>
+          <em>How do you rate your rubber duck consistency?</em>
+          <span className="answer__line">{consistency}</span>
+        </p>
         <p>
           <em>How do you rate your rubber duck colour?</em>
           <span className="answer__line">{colour}</span>
+        </p>
+        <p>
+          <em>How do you rate your rubber duck logo?</em>
+          <span className="answer__line">{logo}</span>
         </p>
         <p>
           <em>How do you like to spend time with your rubber duck?</em>
@@ -38,7 +74,7 @@ export default function AnswersItem({
         </p>
         <p>
           <em>What else have you got to say about your rubber duck?</em>
-          <span className="answer__line">{review}</span>
+          <span className="answer__line">{comment}</span>
         </p>
       </article>
     </li>
