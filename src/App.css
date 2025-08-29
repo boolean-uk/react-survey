@@ -160,6 +160,12 @@ h2 {
 .form__group input[type="checkbox"] {
   display: inline-block;
   margin: 0.5rem;
+  /* margin-lef */
+}
+
+.checkbox_label {
+  /* margin-left: -20px; */
+  /* margin-right: 10px */
 }
 
 .form__group.radio input[type="radio"]:checked + label {
