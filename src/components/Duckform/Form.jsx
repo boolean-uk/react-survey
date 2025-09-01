@@ -14,13 +14,11 @@ function Form({ answers, setAnswers }) {
       return group;
     }, {});
 
-    console.log(grouped)
-
+    e.target.reset()
 
     setAnswers([...answers,grouped]);
   };
 
-  //TODO: Clear after submit
 
   return (
     <form className="form" onSubmit={(e) => handleSubmit(e)}>
