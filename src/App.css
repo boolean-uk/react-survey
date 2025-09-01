@@ -16,8 +16,8 @@ img {
 
 /* Globals */
 :root {
-  --primary-colour: #363aeb;
-  --background: #00a851;
+  --primary-colour: #f7a5e5;
+  --background: rgb(44, 44, 44);
   --background-two: whitesmoke;
   --survey-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
     rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
@@ -43,7 +43,10 @@ h2 {
   grid-auto-flow: column;
   align-items: center;
   justify-content: space-between;
-  padding: 2rem;
+  padding-top: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 0;
   color: var(--primary-colour);
 }
 
@@ -58,7 +61,7 @@ h2 {
 }
 
 .survey__list {
-  width: 30vw;
+  width: 40vw;
   margin: 4rem 0;
   margin-left: 1rem;
   padding: 1rem;
@@ -68,9 +71,23 @@ h2 {
   background-color: var(--background-two);
 }
 
-.survey__list.open {
-  width: 70vw;
+
+.survey__list__large h2{
+  font-size: 1rem;
 }
+
+.survey__options {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0;
+}
+
+.survey__options li {
+  flex: 1;
+  text-align: center;
+}
+
 
 .answer {
   padding: 1rem;
@@ -80,7 +97,7 @@ h2 {
 }
 
 .answer p {
-  margin: 1rem 0;
+  margin: 1px;
 }
 
 .answer ul {
@@ -107,6 +124,7 @@ h2 {
 
 .form > h2 {
   text-align: center;
+  font-size: 1rem;
 }
 
 .form h3 {
