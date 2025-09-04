@@ -1,15 +1,24 @@
 import AnswersItem from "./AnswersItem";
+import { useEffect } from "react";
 
-export default function AnswersList(props) {
-  console.log("Inside AnswersList: ", props);
-
-  const { answersList } = props;
+export default function AnswersList({
+  answersList,
+  questions,
+  answerTextContent,
+}) {
+  console.log("Inside AnswersList: ", answersList);
 
   return (
     <ul>
-      {answersList.map((answerItem, i) => (
-        <AnswersItem answerItem={answerItem} key={i} />
-      ))}
+      {Array.isArray(answersList) &&
+        answersList.map((answerItem, i) => (
+          <AnswersItem
+            answerItem={answerItem}
+            key={i}
+            questions={questions}
+            answerTextContent={answerTextContent}
+          />
+        ))}
     </ul>
   );
 }
