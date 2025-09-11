@@ -1,14 +1,3 @@
-// Components don't need to be separeted into individual files
-// Here we have a smaller component that helps compose the AnswersItem below
-
-const answersSet = {
-    swimming: "Swimming",
-    bathing: "Bathing",
-    chatting: "Chatting",
-    noTime: "I don't like to spend time with it"
-};
-
-// This is the main component being exported from this file
 export default function AnswersItem(props) {
     const {color, spendTime, review, username} = props.answerItem;
 
@@ -28,6 +17,12 @@ export default function AnswersItem(props) {
                     <em>What else have you got to say about your rubber duck?</em>
                     <span className="answer__line">{review}</span>
                 </p>
+                <h4>
+                <button onClick={() => props.edit()}>
+                    {"Edit"}                    
+                </button>
+                    
+                </h4>
             </article>
         </li>
     );

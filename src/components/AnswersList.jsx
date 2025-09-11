@@ -1,14 +1,14 @@
 import AnswersItem from "./AnswersItem";
 
 export default function AnswersList(props) {
-  console.log("Inside AnswersList: ", props);
-
-  const { submitted } = props;
+  const { submitted, edit } = props;
 
   return (
     <ul>
       {submitted.map((answerItem, i) => (
-        <AnswersItem answerItem={answerItem} key={i} />
+        <AnswersItem answerItem={answerItem} edit={() =>{
+          edit(answerItem.id)
+        }} key={i} />
       ))}
     </ul>
   );
