@@ -5,29 +5,47 @@ const answersSet = {
   swimming: "Swimming",
   bathing: "Bathing",
   chatting: "Chatting",
-  noTime: "I don't like to spend time with it"
+  noTime: "I don't like to spend time with it",
 };
 
 function ItemsList({ list }) {
   return (
     <ul>
       {list.map((item) => (
-        <li>{answersSet[item]}</li>
+        <li key={item}>{answersSet[item]}</li>
       ))}
     </ul>
   );
 }
 
+import PropTypes from "prop-types";
+
+ItemsList.propTypes = {
+  list: PropTypes.arrayOf(PropTypes.string).isRequired,
+};
+
 // This is the main component being exported from this file
 export default function AnswersItem({
   // Feel free to change this props names to what suits you best
   // Rememeber here we're destructuring answerItem, which is the prop name that we've passed
-  answerItem: { username, colour, timeSpent, review }
+  answerItem: { username, colour, timeSpent, review },
+  onEdit,
+  onDelete,
 }) {
   return (
     <li>
       <article className="answer">
-        <h3>{username || "Anon"} said:</h3>
+        <div className="answer__line">
+          <h3>{username || "Anon"} said:</h3>
+          <div className="answer__buttons">
+            <button className="edit-btn" onClick={onEdit}>
+              Edit
+            </button>
+            <button className="delete-btn" onClick={onDelete}>
+              Delete
+            </button>
+          </div>
+        </div>
         <p>
           <em>How do you rate your rubber duck colour?</em>
           <span className="answer__line">{colour}</span>
@@ -44,3 +62,16 @@ export default function AnswersItem({
     </li>
   );
 }
+
+
+AnswersItem.propTypes = {
+  answerItem: PropTypes.shape({
+    username: PropTypes.string,
+    colour: PropTypes.string,
+    timeSpent: PropTypes.arrayOf(PropTypes.string),
+    review: PropTypes.string,
+    id: PropTypes.number,
+  }).isRequired,
+  onEdit: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired,
+};
