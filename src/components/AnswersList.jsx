@@ -1,15 +1,24 @@
 import AnswersItem from "./AnswersItem";
 
-export default function AnswersList(props) {
-  console.log("Inside AnswersList: ", props);
+/* eslint-disable react/prop-types */
 
-  const { answersList } = props;
-
+export default function AnswersList({ answersList, onEdit}) {
   return (
+    <>
     <ul>
-      {answersList.map((answerItem, i) => (
-        <AnswersItem answerItem={answerItem} key={i} />
+      {answersList.map((answer, i) => (
+        <AnswersItem 
+          key={i} 
+          answerItem={{
+            username: answer.inputName,
+            color: answer.color,
+            timeSpent: answer.spendTime,
+            review: answer.review
+          }}
+          onEdit={() => onEdit(i)}
+          />
       ))}
     </ul>
+    </>
   );
 }
