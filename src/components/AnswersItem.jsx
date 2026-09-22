@@ -9,36 +9,60 @@ const answersSet = {
 };
 
 function ItemsList({ list }) {
+  if (!list || list.length === 0) {
+    return <span className="answer__line">—</span>;
+  }
+
   return (
     <ul>
-      {list.map((item) => (
-        <li>{answersSet[item]}</li>
+      {list.map((item, i) => (
+        <li key={i}>{item}</li>
       ))}
     </ul>
   );
 }
 
-// This is the main component being exported from this file
 export default function AnswersItem({
-  // Feel free to change this props names to what suits you best
-  // Rememeber here we're destructuring answerItem, which is the prop name that we've passed
-  answerItem: { username, colour, timeSpent, review }
+  answerItem: { username, best, worst, consistancy, colour, logo, time, whatElse }
 }) {
   return (
     <li>
       <article className="answer">
         <h3>{username || "Anon"} said:</h3>
+
+        <div>
+          <em>Best features:</em>
+          <ItemsList list={best} />
+        </div>
+
+        <div>
+          <em>Worst bits:</em>
+          <ItemsList list={worst} />
+        </div>
+
         <p>
-          <em>How do you rate your rubber duck colour?</em>
-          <span className="answer__line">{colour}</span>
+          <em>Consistency rating:</em>
+          <span className="answer__line">{consistancy || "—"}</span>
         </p>
+
         <p>
-          <em>How do you like to spend time with your rubber duck?</em>
-          <ItemsList list={timeSpent} />
+          <em>Colour rating:</em>
+          <span className="answer__line">{colour || "—"}</span>
         </p>
+
         <p>
-          <em>What else have you got to say about your rubber duck?</em>
-          <span className="answer__line">{review}</span>
+          <em>Logo rating:</em>
+          <span className="answer__line">{logo || "—"}</span>
+        </p>
+
+        <div>
+          <em>How they like to spend time with their rubber duck:</em>
+          <ItemsList list={time} />
+        </div>
+
+        <p>
+          <em>What else they had to say:</em>
+          <span className="answer__line">{whatElse || "—"}</span>
         </p>
       </article>
     </li>
