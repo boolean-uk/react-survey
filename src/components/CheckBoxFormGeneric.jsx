@@ -11,7 +11,7 @@ export default function CheckBoxFormGeneric({header, name, optionsBox, checkBox,
               name={name}
               type="checkbox"
               value={opt.value}
-              checked={checkBox === opt.value}
+              checked={checkBox.includes(opt.value)}
               onChange={setCheckBox}
             />
             {opt.label}
@@ -19,7 +19,7 @@ export default function CheckBoxFormGeneric({header, name, optionsBox, checkBox,
           </li>
         );
       })}
-	  </ul>
+    </ul>
   </div>
 	)
 

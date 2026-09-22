@@ -1,17 +1,20 @@
 import { useState } from "react";
 import RadioFormGeneric from "./RadioFormGeneric";
 import CheckBoxFormGeneric from "./CheckBoxFormGeneric";
+import AnswersList from "./AnswersList";
 
 function Survey() {
   const [open, setOpen] = useState(false); //Ignore this state
 
+  const [answersList, setAnswersList] = useState([]);
+
   const [surveyData, setSurveyData] = useState({
-      best : "",
-      worst: "",
+      best : [],
+      worst: [],
       consistancy: "",
       colour: "",
       logo: "",
-      time: "",
+      time: [],
       whatElse: "",
       username: "",
       email: ""
@@ -22,12 +25,28 @@ function Survey() {
     setSurveyData((prev) => ({ ...prev, [name]: value }));
   }
 
+  function handleCheckBoxChange(e) {
+    const {name, value, checked} = e.target;
+    setSurveyData((prev) => ({
+
+      ...prev,
+      [name]: checked ? [...prev[name], value]
+      : prev[name].filter((v) => v !== value),
+
+    }))
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
     console.log(surveyData);
-    // send surveyData wherever it needs to go
+
+    setAnswersList((prev) => [...prev, surveyData]);
+
     setSurveyData((prev) =>
-      Object.fromEntries(Object.keys(prev).map((key) => [key, ""]))
+      Object.fromEntries(Object.entries(prev).map(([key, value]) => [
+        key,
+        Array.isArray(value) ? [] : ""
+      ]))
     );
   }
 
@@ -49,7 +68,7 @@ function Survey() {
     <main className="survey">
       <section className={`survey__list ${open ? "open" : ""}`}>
         <h2>Answers list</h2>
-        {/* answers should go here */}
+        <AnswersList answersList = {answersList} />
       </section>
       <section className="survey__form">
         <form className="form" onSubmit = {handleSubmit}>
@@ -60,7 +79,7 @@ function Survey() {
             name = {"best"}
             optionsBox={OPTIONS_BestAndWorst}
             checkBox={surveyData.best}
-            setCheckBox={handleChange}
+            setCheckBox={handleCheckBoxChange}
           />
 
           <CheckBoxFormGeneric
@@ -68,7 +87,7 @@ function Survey() {
             name = {"worst"}
             optionsBox={OPTIONS_BestAndWorst}
             checkBox={surveyData.worst}
-            setCheckBox={handleChange}
+            setCheckBox={handleCheckBoxChange}
           />
 
           <RadioFormGeneric 
@@ -97,7 +116,7 @@ function Survey() {
             name = {"time"}
             optionsBox={OPTIONS_TimeSpent}
             checkBox={surveyData.time}
-            setCheckBox={handleChange}
+            setCheckBox={handleCheckBoxChange}
           />
 
           <label>
